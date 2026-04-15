@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "T10001"
+               BlueprintIdentifier = "12EC3C1A4B4A465DB8C8DA89"
                BuildableName = "NetworthWise.app"
                BlueprintName = "NetworthWise"
                ReferencedContainer = "container:NetworthWise.xcodeproj">
@@ -43,7 +43,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "T10001"
+            BlueprintIdentifier = "12EC3C1A4B4A465DB8C8DA89"
             BuildableName = "NetworthWise.app"
             BlueprintName = "NetworthWise"
             ReferencedContainer = "container:NetworthWise.xcodeproj">
@@ -60,7 +60,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "T10001"
+            BlueprintIdentifier = "12EC3C1A4B4A465DB8C8DA89"
             BuildableName = "NetworthWise.app"
             BlueprintName = "NetworthWise"
             ReferencedContainer = "container:NetworthWise.xcodeproj">

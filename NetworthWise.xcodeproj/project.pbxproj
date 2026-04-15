@@ -7,49 +7,49 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A10001 /* NetworthWiseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10001; };
-		A10002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10002; };
-		A10003 /* Asset.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10003; };
-		A10004 /* Liability.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10004; };
-		A10005 /* CreditScore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10005; };
-		A10006 /* NetWorthHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10006; };
-		A10007 /* Calculators.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10007; };
-		A10008 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10008; };
-		A10009 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10009; };
-		A10010 /* AssetListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10010; };
-		A10011 /* AddAssetSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10011; };
-		A10012 /* LiabilityListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10012; };
-		A10013 /* AddLiabilitySheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10013; };
-		A10014 /* CreditScoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10014; };
-		A10015 /* ReportsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10015; };
-		A10016 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10016; };
-		A10017 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B10017; };
+		71213A63E8A440628AA565E2 /* NetworthWiseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDE64CB73BD04E87B5C7BB88 /* NetworthWiseApp.swift */; };
+		7FFAA0A7F6474643946A9011 /* Asset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BDDAE70E06F42229605F27D /* Asset.swift */; };
+		2B0AF96A8D8144A3A7012F44 /* Liability.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7ABC11EAF2F4423A430EECC /* Liability.swift */; };
+		0E99226C364D422FA2146278 /* CreditScore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A4BD2F1750A4E368E33F848 /* CreditScore.swift */; };
+		4353FFF298E248C18B02DEE3 /* NetWorthHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30C8C831DE214494AC0CF03E /* NetWorthHistory.swift */; };
+		4F89CB4FD5FD43A78FF0BEC8 /* Calculators.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C878C83CB0E47C4B1A0C720 /* Calculators.swift */; };
+		7DFEBD3B852E479C9B95F219 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D95528A7D7F4A7F93565F5F /* Formatters.swift */; };
+		9165A2D07D874274A1184AE8 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5B1DD43D7F54442B504F592 /* ContentView.swift */; };
+		2AE7B40063EB40D8B0EE583E /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2B2448647B0453C9CE4C467 /* DashboardView.swift */; };
+		A7B80272B54040589F95F3BD /* AssetListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 237AFCDA507F4D889E04AB28 /* AssetListView.swift */; };
+		1678FF702C2346629A1BB4B2 /* AddAssetSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47EE64DA5DC54E478E65DDFE /* AddAssetSheet.swift */; };
+		CB9A336F0B264798A80B6240 /* LiabilityListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C973C31DDF2449D8917B934C /* LiabilityListView.swift */; };
+		9789269EEA334CFEBA34ABDF /* AddLiabilitySheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5187DFE5B8C74E85A60A3F10 /* AddLiabilitySheet.swift */; };
+		B378A37927634306915A8CD1 /* CreditScoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3603C79103DD44B38E10E8EF /* CreditScoreView.swift */; };
+		EDFC6597A7A1489599735121 /* ReportsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F585E93E3A3645EFA6593F26 /* ReportsView.swift */; };
+		403B20D612E44CABA38F8A1F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C7CF2EBD6064209AFCBCBD1 /* SettingsView.swift */; };
+		88869D4357BA499E89EEEE71 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D7758D45023A4D54B79A916E /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		P10001 /* NetworthWise.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NetworthWise.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		B10001 /* NetworthWiseApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworthWiseApp.swift; sourceTree = "<group>"; };
-		B10002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		B10003 /* Asset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Asset.swift; sourceTree = "<group>"; };
-		B10004 /* Liability.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Liability.swift; sourceTree = "<group>"; };
-		B10005 /* CreditScore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreditScore.swift; sourceTree = "<group>"; };
-		B10006 /* NetWorthHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetWorthHistory.swift; sourceTree = "<group>"; };
-		B10007 /* Calculators.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Calculators.swift; sourceTree = "<group>"; };
-		B10008 /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
-		B10009 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
-		B10010 /* AssetListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetListView.swift; sourceTree = "<group>"; };
-		B10011 /* AddAssetSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddAssetSheet.swift; sourceTree = "<group>"; };
-		B10012 /* LiabilityListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiabilityListView.swift; sourceTree = "<group>"; };
-		B10013 /* AddLiabilitySheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddLiabilitySheet.swift; sourceTree = "<group>"; };
-		B10014 /* CreditScoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreditScoreView.swift; sourceTree = "<group>"; };
-		B10015 /* ReportsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportsView.swift; sourceTree = "<group>"; };
-		B10016 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
-		B10017 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		B10018 /* NetworthWise.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NetworthWise.entitlements; sourceTree = "<group>"; };
+		5FDC18C799724780BC0BCAB1 /* NetworthWise.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NetworthWise.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FDE64CB73BD04E87B5C7BB88 /* NetworthWiseApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworthWiseApp.swift; sourceTree = "<group>"; };
+		2BDDAE70E06F42229605F27D /* Asset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Asset.swift; sourceTree = "<group>"; };
+		D7ABC11EAF2F4423A430EECC /* Liability.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Liability.swift; sourceTree = "<group>"; };
+		0A4BD2F1750A4E368E33F848 /* CreditScore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreditScore.swift; sourceTree = "<group>"; };
+		30C8C831DE214494AC0CF03E /* NetWorthHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetWorthHistory.swift; sourceTree = "<group>"; };
+		9C878C83CB0E47C4B1A0C720 /* Calculators.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Calculators.swift; sourceTree = "<group>"; };
+		5D95528A7D7F4A7F93565F5F /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
+		A5B1DD43D7F54442B504F592 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		E2B2448647B0453C9CE4C467 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		237AFCDA507F4D889E04AB28 /* AssetListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetListView.swift; sourceTree = "<group>"; };
+		47EE64DA5DC54E478E65DDFE /* AddAssetSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddAssetSheet.swift; sourceTree = "<group>"; };
+		C973C31DDF2449D8917B934C /* LiabilityListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiabilityListView.swift; sourceTree = "<group>"; };
+		5187DFE5B8C74E85A60A3F10 /* AddLiabilitySheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddLiabilitySheet.swift; sourceTree = "<group>"; };
+		3603C79103DD44B38E10E8EF /* CreditScoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreditScoreView.swift; sourceTree = "<group>"; };
+		F585E93E3A3645EFA6593F26 /* ReportsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportsView.swift; sourceTree = "<group>"; };
+		9C7CF2EBD6064209AFCBCBD1 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		D7758D45023A4D54B79A916E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0EC59285991548BD9C2D8756 /* NetworthWise.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NetworthWise.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		F10001 /* Frameworks */ = {
+		DA2DB56D985A4550BE6DC4AD /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -59,113 +59,113 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		G10001 = {
+		DE99A86F495F46A7AD922781 = {
 			isa = PBXGroup;
 			children = (
-				G10002 /* NetworthWise */,
-				G10010 /* Products */,
+				89AF6ABBC68A47508FDF7424 /* NetworthWise */,
+				277433938A92479DA72F6BAB /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		G10002 /* NetworthWise */ = {
+		277433938A92479DA72F6BAB /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				B10018 /* NetworthWise.entitlements */,
-				B10001 /* NetworthWiseApp.swift */,
-				G10003 /* Models */,
-				G10004 /* Views */,
-				G10009 /* Utils */,
-				B10017 /* Assets.xcassets */,
+				5FDC18C799724780BC0BCAB1 /* NetworthWise.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		89AF6ABBC68A47508FDF7424 /* NetworthWise */ = {
+			isa = PBXGroup;
+			children = (
+				0EC59285991548BD9C2D8756 /* NetworthWise.entitlements */,
+				FDE64CB73BD04E87B5C7BB88 /* NetworthWiseApp.swift */,
+				D521F352400948FD92D9D293 /* Models */,
+				620317E0AFB94F93B849E1D0 /* Views */,
+				CF5BE135FE3F433BB5DCB11B /* Utils */,
+				D7758D45023A4D54B79A916E /* Assets.xcassets */,
 			);
 			path = NetworthWise;
 			sourceTree = "<group>";
 		};
-		G10003 /* Models */ = {
+		D521F352400948FD92D9D293 /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				B10003 /* Asset.swift */,
-				B10004 /* Liability.swift */,
-				B10005 /* CreditScore.swift */,
-				B10006 /* NetWorthHistory.swift */,
+				2BDDAE70E06F42229605F27D /* Asset.swift */,
+				D7ABC11EAF2F4423A430EECC /* Liability.swift */,
+				0A4BD2F1750A4E368E33F848 /* CreditScore.swift */,
+				30C8C831DE214494AC0CF03E /* NetWorthHistory.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
 		};
-		G10004 /* Views */ = {
+		620317E0AFB94F93B849E1D0 /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				B10002 /* ContentView.swift */,
-				B10015 /* ReportsView.swift */,
-				B10016 /* SettingsView.swift */,
-				G10005 /* Dashboard */,
-				G10006 /* Assets */,
-				G10007 /* Liabilities */,
-				G10008 /* CreditScore */,
+				A5B1DD43D7F54442B504F592 /* ContentView.swift */,
+				F585E93E3A3645EFA6593F26 /* ReportsView.swift */,
+				9C7CF2EBD6064209AFCBCBD1 /* SettingsView.swift */,
+				85622DAD06484F6B8196C508 /* Dashboard */,
+				49E42CF5B12F4B709D6CA7AD /* Assets */,
+				F97C65A30C7041B58D3A3455 /* Liabilities */,
+				5C4928C556EF45C1B30B4190 /* CreditScore */,
 			);
 			path = Views;
 			sourceTree = "<group>";
 		};
-		G10005 /* Dashboard */ = {
+		85622DAD06484F6B8196C508 /* Dashboard */ = {
 			isa = PBXGroup;
 			children = (
-				B10009 /* DashboardView.swift */,
+				E2B2448647B0453C9CE4C467 /* DashboardView.swift */,
 			);
 			path = Dashboard;
 			sourceTree = "<group>";
 		};
-		G10006 /* Assets */ = {
+		49E42CF5B12F4B709D6CA7AD /* Assets */ = {
 			isa = PBXGroup;
 			children = (
-				B10010 /* AssetListView.swift */,
-				B10011 /* AddAssetSheet.swift */,
+				237AFCDA507F4D889E04AB28 /* AssetListView.swift */,
+				47EE64DA5DC54E478E65DDFE /* AddAssetSheet.swift */,
 			);
 			path = Assets;
 			sourceTree = "<group>";
 		};
-		G10007 /* Liabilities */ = {
+		F97C65A30C7041B58D3A3455 /* Liabilities */ = {
 			isa = PBXGroup;
 			children = (
-				B10012 /* LiabilityListView.swift */,
-				B10013 /* AddLiabilitySheet.swift */,
+				C973C31DDF2449D8917B934C /* LiabilityListView.swift */,
+				5187DFE5B8C74E85A60A3F10 /* AddLiabilitySheet.swift */,
 			);
 			path = Liabilities;
 			sourceTree = "<group>";
 		};
-		G10008 /* CreditScore */ = {
+		5C4928C556EF45C1B30B4190 /* CreditScore */ = {
 			isa = PBXGroup;
 			children = (
-				B10014 /* CreditScoreView.swift */,
+				3603C79103DD44B38E10E8EF /* CreditScoreView.swift */,
 			);
 			path = CreditScore;
 			sourceTree = "<group>";
 		};
-		G10009 /* Utils */ = {
+		CF5BE135FE3F433BB5DCB11B /* Utils */ = {
 			isa = PBXGroup;
 			children = (
-				B10007 /* Calculators.swift */,
-				B10008 /* Formatters.swift */,
+				9C878C83CB0E47C4B1A0C720 /* Calculators.swift */,
+				5D95528A7D7F4A7F93565F5F /* Formatters.swift */,
 			);
 			path = Utils;
-			sourceTree = "<group>";
-		};
-		G10010 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				P10001 /* NetworthWise.app */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		T10001 /* NetworthWise */ = {
+		12EC3C1A4B4A465DB8C8DA89 /* NetworthWise */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = C10003;
+			buildConfigurationList = 14599A801A6C434283CBF68B /* Build configuration list for PBXNativeTarget "NetworthWise" */;
 			buildPhases = (
-				S10001 /* Sources */,
-				F10001 /* Frameworks */,
-				R10001 /* Resources */,
+				964F2AE32EF245CAACCF96B4 /* Sources */,
+				DA2DB56D985A4550BE6DC4AD /* Frameworks */,
+				8D74A5D8ADE2407A84600B71 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -173,25 +173,25 @@
 			);
 			name = NetworthWise;
 			productName = NetworthWise;
-			productReference = P10001 /* NetworthWise.app */;
+			productReference = 5FDC18C799724780BC0BCAB1 /* NetworthWise.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		PR0001 /* Project object */ = {
+		A4659B12479B42F5A22A1451 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1540;
 				LastUpgradeCheck = 1540;
 				TargetAttributes = {
-					T10001 = {
+					12EC3C1A4B4A465DB8C8DA89 = {
 						CreatedOnToolsVersion = 15.4;
 					};
 				};
 			};
-			buildConfigurationList = C10001;
+			buildConfigurationList = 8DE9BFA5684A4F37911353CF /* Build configuration list for PBXProject "NetworthWise" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -199,55 +199,55 @@
 				en,
 				Base,
 			);
-			mainGroup = G10001;
-			productRefGroup = G10010 /* Products */;
+			mainGroup = DE99A86F495F46A7AD922781;
+			productRefGroup = 277433938A92479DA72F6BAB /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				T10001 /* NetworthWise */,
+				12EC3C1A4B4A465DB8C8DA89 /* NetworthWise */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		R10001 /* Resources */ = {
+		8D74A5D8ADE2407A84600B71 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A10017 /* Assets.xcassets in Resources */,
+				88869D4357BA499E89EEEE71 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		S10001 /* Sources */ = {
+		964F2AE32EF245CAACCF96B4 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A10001 /* NetworthWiseApp.swift in Sources */,
-				A10002 /* ContentView.swift in Sources */,
-				A10003 /* Asset.swift in Sources */,
-				A10004 /* Liability.swift in Sources */,
-				A10005 /* CreditScore.swift in Sources */,
-				A10006 /* NetWorthHistory.swift in Sources */,
-				A10007 /* Calculators.swift in Sources */,
-				A10008 /* Formatters.swift in Sources */,
-				A10009 /* DashboardView.swift in Sources */,
-				A10010 /* AssetListView.swift in Sources */,
-				A10011 /* AddAssetSheet.swift in Sources */,
-				A10012 /* LiabilityListView.swift in Sources */,
-				A10013 /* AddLiabilitySheet.swift in Sources */,
-				A10014 /* CreditScoreView.swift in Sources */,
-				A10015 /* ReportsView.swift in Sources */,
-				A10016 /* SettingsView.swift in Sources */,
+				71213A63E8A440628AA565E2 /* NetworthWiseApp.swift in Sources */,
+				7FFAA0A7F6474643946A9011 /* Asset.swift in Sources */,
+				2B0AF96A8D8144A3A7012F44 /* Liability.swift in Sources */,
+				0E99226C364D422FA2146278 /* CreditScore.swift in Sources */,
+				4353FFF298E248C18B02DEE3 /* NetWorthHistory.swift in Sources */,
+				4F89CB4FD5FD43A78FF0BEC8 /* Calculators.swift in Sources */,
+				7DFEBD3B852E479C9B95F219 /* Formatters.swift in Sources */,
+				9165A2D07D874274A1184AE8 /* ContentView.swift in Sources */,
+				2AE7B40063EB40D8B0EE583E /* DashboardView.swift in Sources */,
+				A7B80272B54040589F95F3BD /* AssetListView.swift in Sources */,
+				1678FF702C2346629A1BB4B2 /* AddAssetSheet.swift in Sources */,
+				CB9A336F0B264798A80B6240 /* LiabilityListView.swift in Sources */,
+				9789269EEA334CFEBA34ABDF /* AddLiabilitySheet.swift in Sources */,
+				B378A37927634306915A8CD1 /* CreditScoreView.swift in Sources */,
+				EDFC6597A7A1489599735121 /* ReportsView.swift in Sources */,
+				403B20D612E44CABA38F8A1F /* SettingsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		BC0001 /* Debug */ = {
+		B01853045FB943D9A819E858 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -309,7 +309,7 @@
 			};
 			name = Debug;
 		};
-		BC0002 /* Release */ = {
+		F257243E60FA4B29BC3A1D31 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -363,7 +363,7 @@
 			};
 			name = Release;
 		};
-		BC0003 /* Debug */ = {
+		3FF096F5FA08475999AA9739 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -389,7 +389,7 @@
 			};
 			name = Debug;
 		};
-		BC0004 /* Release */ = {
+		C7C78ECE09054A0C990F36B6 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -418,25 +418,25 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		C10001 /* Build configuration list for PBXProject "NetworthWise" */ = {
+		8DE9BFA5684A4F37911353CF /* Build configuration list for PBXProject "NetworthWise" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				BC0001 /* Debug */,
-				BC0002 /* Release */,
+				B01853045FB943D9A819E858 /* Debug */,
+				F257243E60FA4B29BC3A1D31 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		C10003 /* Build configuration list for PBXNativeTarget "NetworthWise" */ = {
+		14599A801A6C434283CBF68B /* Build configuration list for PBXNativeTarget "NetworthWise" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				BC0003 /* Debug */,
-				BC0004 /* Release */,
+				3FF096F5FA08475999AA9739 /* Debug */,
+				C7C78ECE09054A0C990F36B6 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = PR0001 /* Project object */;
+	rootObject = A4659B12479B42F5A22A1451 /* Project object */;
 }

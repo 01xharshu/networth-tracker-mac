@@ -28,9 +28,14 @@ struct Calculators {
         let monthsPassed = components.month ?? 0
         
         if monthsPassed <= 0 { return principal }
-        if monthsPassed >= tenureMonths { return 0 }
+        if monthsPassed >= tenureMonths || tenureMonths <= 0 { return 0 }
         
         // EMI Formula: P * r * (1 + r)^n / ((1 + r)^n - 1)
+        if monthlyRate == 0 {
+            let emi = principal / Double(tenureMonths)
+            return max(0, principal - (emi * Double(monthsPassed)))
+        }
+        
         let powTerm = pow(1 + monthlyRate, Double(tenureMonths))
         let emi = principal * monthlyRate * powTerm / (powTerm - 1)
         

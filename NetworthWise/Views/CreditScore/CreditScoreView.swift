@@ -6,7 +6,8 @@ struct CreditScoreView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \CreditScoreEntry.date, order: .forward) var scores: [CreditScoreEntry]
     @State private var showingAddSheet = false
-    
+    @State private var scoreToEdit: CreditScoreEntry?
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 32) {
@@ -32,84 +33,101 @@ struct CreditScoreView: View {
                         }
                         .buttonStyle(.plain)
                     }
-                    
-                    Chart {
-                        ForEach(scores) { entry in
-                            if let cibil = entry.cibil {
-                                LineMark(
-                                    x: .value("Date", entry.date),
-                                    y: .value("CIBIL", cibil)
-                                )
-                                .foregroundStyle(.green)
-                                .symbol(by: .value("Bureau", "CIBIL"))
-                            }
-                            
-                            if let crif = entry.crif {
-                                LineMark(
-                                    x: .value("Date", entry.date),
-                                    y: .value("CRIF", crif)
-                                )
-                                .foregroundStyle(.blue)
-                                .symbol(by: .value("Bureau", "CRIF"))
-                            }
-                            
-                            if let experian = entry.experian {
-                                LineMark(
-                                    x: .value("Date", entry.date),
-                                    y: .value("Experian", experian)
-                                )
-                                .foregroundStyle(.orange)
-                                .symbol(by: .value("Bureau", "Experian"))
+
+                    if scores.isEmpty {
+                        Text("Add your first credit score entry to see trends")
+                            .foregroundStyle(.secondary)
+                            .frame(height: 300)
+                            .frame(maxWidth: .infinity)
+                    } else {
+                        Chart {
+                            ForEach(scores) { entry in
+                                if let cibil = entry.cibil {
+                                    LineMark(
+                                        x: .value("Date", entry.date),
+                                        y: .value("CIBIL", cibil)
+                                    )
+                                    .foregroundStyle(.green)
+                                    .symbol(by: .value("Bureau", "CIBIL"))
+                                }
+
+                                if let crif = entry.crif {
+                                    LineMark(
+                                        x: .value("Date", entry.date),
+                                        y: .value("CRIF", crif)
+                                    )
+                                    .foregroundStyle(.blue)
+                                    .symbol(by: .value("Bureau", "CRIF"))
+                                }
+
+                                if let experian = entry.experian {
+                                    LineMark(
+                                        x: .value("Date", entry.date),
+                                        y: .value("Experian", experian)
+                                    )
+                                    .foregroundStyle(.orange)
+                                    .symbol(by: .value("Bureau", "Experian"))
+                                }
                             }
                         }
+                        .frame(height: 300)
+                        .chartYScale(domain: 300...900)
                     }
-                    .frame(height: 300)
-                    .chartYScale(domain: 300...900)
-                    .padding()
-                    .background(.ultraThinMaterial)
-                    .clipShape(RoundedRectangle(cornerRadius: 20))
                 }
-                
+                .padding()
+                .background(.ultraThinMaterial)
+                .clipShape(RoundedRectangle(cornerRadius: 20))
+
                 // History Table
                 VStack(alignment: .leading, spacing: 16) {
                     Text("History")
                         .font(.headline)
-                    
+
                     VStack(spacing: 0) {
                         HStack {
                             Text("Date").frame(maxWidth: .infinity, alignment: .leading)
                             Text("CIBIL").frame(width: 80)
                             Text("CRIF").frame(width: 80)
                             Text("Experian").frame(width: 80)
-                            Text("").frame(width: 40)
+                            Text("").frame(width: 80) // Actions column
                         }
                         .font(.subheadline.bold())
                         .foregroundStyle(.secondary)
                         .padding(.bottom, 12)
-                        
+
                         Divider()
-                        
-                        ForEach(scores.reversed()) { entry in
+
+                        let reversedScores = Array(scores.reversed())
+                        ForEach(reversedScores) { entry in
                             HStack {
                                 Text(entry.date.formatted(date: .abbreviated, time: .omitted))
                                     .frame(maxWidth: .infinity, alignment: .leading)
-                                
+
                                 ScoreCell(score: entry.cibil)
                                     .frame(width: 80)
-                                
+
                                 ScoreCell(score: entry.crif)
                                     .frame(width: 80)
-                                
+
                                 ScoreCell(score: entry.experian)
                                     .frame(width: 80)
-                                
-                                Button(role: .destructive) {
-                                    modelContext.delete(entry)
-                                } label: {
-                                    Image(systemName: "trash")
+
+                                HStack(spacing: 8) {
+                                    Button {
+                                        scoreToEdit = entry
+                                    } label: {
+                                        Image(systemName: "pencil")
+                                    }
+                                    .buttonStyle(.plain)
+
+                                    Button(role: .destructive) {
+                                        modelContext.delete(entry)
+                                    } label: {
+                                        Image(systemName: "trash")
+                                    }
+                                    .buttonStyle(.plain)
                                 }
-                                .buttonStyle(.plain)
-                                .frame(width: 40)
+                                .frame(width: 80)
                             }
                             .padding(.vertical, 12)
                             Divider()
@@ -125,12 +143,15 @@ struct CreditScoreView: View {
         .sheet(isPresented: $showingAddSheet) {
             AddCreditScoreSheet()
         }
+        .sheet(item: $scoreToEdit) { entry in
+            AddCreditScoreSheet(editingEntry: entry)
+        }
     }
 }
 
 struct ScoreCell: View {
     let score: Int?
-    
+
     var body: some View {
         if let score = score {
             Text("\(score)")
@@ -141,7 +162,7 @@ struct ScoreCell: View {
                 .foregroundStyle(.secondary)
         }
     }
-    
+
     func scoreColor(_ score: Int) -> Color {
         if score >= 750 { return .green }
         if score >= 650 { return .orange }
@@ -152,18 +173,22 @@ struct ScoreCell: View {
 struct AddCreditScoreSheet: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
-    
+
+    var editingEntry: CreditScoreEntry?
+
     @State private var date = Date()
     @State private var cibil = ""
     @State private var crif = ""
     @State private var experian = ""
     @State private var notes = ""
-    
+
+    private var isEditing: Bool { editingEntry != nil }
+
     var body: some View {
         NavigationStack {
             Form {
                 DatePicker("Date", selection: $date, displayedComponents: .date)
-                
+
                 Section("Bureaus") {
                     HStack {
                         Text("CIBIL")
@@ -172,7 +197,7 @@ struct AddCreditScoreSheet: View {
                             .multilineTextAlignment(.trailing)
                             .frame(width: 100)
                     }
-                    
+
                     HStack {
                         Text("CRIF")
                         Spacer()
@@ -180,7 +205,7 @@ struct AddCreditScoreSheet: View {
                             .multilineTextAlignment(.trailing)
                             .frame(width: 100)
                     }
-                    
+
                     HStack {
                         Text("Experian")
                         Spacer()
@@ -189,28 +214,55 @@ struct AddCreditScoreSheet: View {
                             .frame(width: 100)
                     }
                 }
-                
+
                 Section("Notes") {
                     TextField("Notes", text: $notes, axis: .vertical)
                         .lineLimit(3)
                 }
             }
             .formStyle(.grouped)
-            .navigationTitle("Update Credit Scores")
+            .navigationTitle(isEditing ? "Edit Credit Scores" : "Update Credit Scores")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") {
-                        saveEntry()
+                    Button(isEditing ? "Update" : "Save") {
+                        if isEditing {
+                            updateEntry()
+                        } else {
+                            saveEntry()
+                        }
                     }
+                }
+            }
+            .onAppear {
+                if let entry = editingEntry {
+                    populateFields(from: entry)
                 }
             }
         }
         .frame(width: 400, height: 500)
     }
-    
+
+    private func populateFields(from entry: CreditScoreEntry) {
+        date = entry.date
+        cibil = entry.cibil.map(String.init) ?? ""
+        crif = entry.crif.map(String.init) ?? ""
+        experian = entry.experian.map(String.init) ?? ""
+        notes = entry.notes
+    }
+
+    private func updateEntry() {
+        guard let entry = editingEntry else { return }
+        entry.date = date
+        entry.cibil = Int(cibil)
+        entry.crif = Int(crif)
+        entry.experian = Int(experian)
+        entry.notes = notes
+        dismiss()
+    }
+
     private func saveEntry() {
         let entry = CreditScoreEntry(
             date: date,

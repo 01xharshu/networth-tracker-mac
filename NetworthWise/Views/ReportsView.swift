@@ -78,7 +78,7 @@ struct ReportsView: View {
     }
     
     struct ProjectionPoint: Identifiable {
-        let id = UUID()
+        var id: Int { year }
         let year: Int
         let value: Double
     }

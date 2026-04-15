@@ -5,10 +5,11 @@ struct AssetListView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Asset.currentValue, order: .reverse) var assets: [Asset]
     @State private var showingAddSheet = false
+    @State private var assetToEdit: Asset?
     @State private var searchText = ""
     @State private var filterCategory: AssetCategory? = nil
     @State private var isAdvancedMode = false
-    
+
     var filteredAssets: [Asset] {
         assets.filter { asset in
             let matchesSearch = searchText.isEmpty || asset.name.localizedCaseInsensitiveContains(searchText) || asset.ticker?.localizedCaseInsensitiveContains(searchText) ?? false
@@ -16,7 +17,7 @@ struct AssetListView: View {
             return matchesSearch && matchesCategory
         }
     }
-    
+
     var body: some View {
         VStack(spacing: 0) {
             // Header stats
@@ -28,9 +29,9 @@ struct AssetListView: View {
                     Text(Formatters.formatCurrency(assets.reduce(0) { $0 + $1.currentValue }))
                         .font(.title.bold())
                 }
-                
+
                 Divider().frame(height: 40)
-                
+
                 VStack(alignment: .leading) {
                     Text("Asset Count")
                         .font(.subheadline)
@@ -38,9 +39,9 @@ struct AssetListView: View {
                     Text("\(assets.count)")
                         .font(.title.bold())
                 }
-                
+
                 Spacer()
-                
+
                 Button(action: { showingAddSheet = true }) {
                     Label("Add Asset", systemImage: "plus")
                         .font(.headline)
@@ -54,7 +55,7 @@ struct AssetListView: View {
             }
             .padding(24)
             .background(.ultraThinMaterial)
-            
+
             // Filters and Mode Toggle
             HStack(spacing: 20) {
                 HStack {
@@ -68,13 +69,13 @@ struct AssetListView: View {
                         }
                     }
                 }
-                
+
                 Spacer()
-                
+
                 HStack(spacing: 12) {
                     Toggle("Advanced View", isOn: $isAdvancedMode)
                         .toggleStyle(.switch)
-                    
+
                     TextField("Search assets...", text: $searchText)
                         .textFieldStyle(.roundedBorder)
                         .frame(width: 200)
@@ -82,14 +83,26 @@ struct AssetListView: View {
             }
             .padding(.horizontal, 24)
             .padding(.vertical, 12)
-            
+
             if isAdvancedMode {
                 AssetTableView(assets: filteredAssets)
             } else {
                 List {
                     ForEach(filteredAssets) { asset in
                         AssetDetailedRow(asset: asset)
+                            .contentShape(Rectangle())
+                            .onTapGesture {
+                                assetToEdit = asset
+                            }
                             .contextMenu {
+                                Button {
+                                    assetToEdit = asset
+                                } label: {
+                                    Label("Edit", systemImage: "pencil")
+                                }
+
+                                Divider()
+
                                 Button(role: .destructive) {
                                     modelContext.delete(asset)
                                 } label: {
@@ -104,6 +117,9 @@ struct AssetListView: View {
         .sheet(isPresented: $showingAddSheet) {
             AddAssetSheet()
         }
+        .sheet(item: $assetToEdit) { asset in
+            AddAssetSheet(editingAsset: asset)
+        }
     }
 }
 
@@ -111,7 +127,7 @@ struct FilterChip: View {
     let title: String
     let isSelected: Bool
     let action: () -> Void
-    
+
     var body: some View {
         Button(action: action) {
             Text(title)
@@ -128,7 +144,7 @@ struct FilterChip: View {
 
 struct AssetDetailedRow: View {
     let asset: Asset
-    
+
     var body: some View {
         HStack(spacing: 16) {
             Image(systemName: asset.icon)
@@ -137,7 +153,7 @@ struct AssetDetailedRow: View {
                 .frame(width: 48, height: 48)
                 .background(Color.accentColor.opacity(0.1))
                 .clipShape(RoundedRectangle(cornerRadius: 12))
-            
+
             VStack(alignment: .leading, spacing: 2) {
                 Text(asset.name)
                     .font(.headline)
@@ -151,19 +167,23 @@ struct AssetDetailedRow: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             }
-            
+
             Spacer()
-            
+
             VStack(alignment: .trailing, spacing: 2) {
                 Text(Formatters.formatCurrency(asset.currentValue))
                     .font(.headline.monospacedDigit())
-                
+
                 if let rate = asset.interestRate {
                     Text("\(String(format: "%.1f", rate))% p.a.")
                         .font(.caption)
                         .foregroundStyle(.green)
                 }
             }
+
+            Image(systemName: "chevron.right")
+                .font(.caption)
+                .foregroundStyle(.tertiary)
         }
         .padding(.vertical, 8)
     }
@@ -171,7 +191,7 @@ struct AssetDetailedRow: View {
 
 struct AssetTableView: View {
     let assets: [Asset]
-    
+
     var body: some View {
         Table(assets) {
             TableColumn("Name") { asset in
