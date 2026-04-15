@@ -29,4 +29,15 @@ final class Liability {
         self.startDate = startDate
         self.currentBalance = currentBalance ?? principal
     }
+    
+    func updateBalance() {
+        self.currentBalance = Calculators.calculateRemainingBalance(
+            principal: principal,
+            annualRate: interestRate,
+            tenureMonths: tenureMonths,
+            startDate: startDate,
+            currentDate: Date()
+        )
+        self.lastUpdated = Date()
+    }
 }

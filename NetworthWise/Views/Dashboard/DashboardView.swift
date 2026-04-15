@@ -6,6 +6,8 @@ struct DashboardView: View {
     @Query var assets: [Asset]
     @Query var liabilities: [Liability]
     @Query var creditScores: [CreditScoreEntry]
+    @Query(sort: \NetWorthHistory.date, order: .forward) var historyEntries: [NetWorthHistory]
+    @Environment(\.modelContext) private var modelContext
     
     var totalAssets: Double {
         assets.reduce(0) { $0 + $1.currentValue }
@@ -61,7 +63,7 @@ struct DashboardView: View {
                             .font(.headline)
                         
                         Chart {
-                            ForEach(mockHistory) { history in
+                            ForEach(historyEntries.isEmpty ? mockHistory : historyEntries) { history in
                                 AreaMark(
                                     x: .value("Month", history.date),
                                     y: .value("Net Worth", history.netWorth)
@@ -135,6 +137,34 @@ struct DashboardView: View {
                 }
             }
             .padding(32)
+        }
+        .onAppear {
+            updateAllValues()
+        }
+    }
+    
+    private func updateAllValues() {
+        for asset in assets {
+            asset.updateCurrentValue()
+        }
+        for liability in liabilities {
+            liability.updateBalance()
+        }
+        recordHistory()
+    }
+    
+    private func recordHistory() {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date())
+        
+        let existing = historyEntries.first { calendar.isDate($0.date, inSameDayAs: today) }
+        
+        if let existing = existing {
+            existing.totalAssets = totalAssets
+            existing.totalLiabilities = totalLiabilities
+        } else {
+            let newHistory = NetWorthHistory(date: today, totalAssets: totalAssets, totalLiabilities: totalLiabilities)
+            modelContext.insert(newHistory)
         }
     }
     

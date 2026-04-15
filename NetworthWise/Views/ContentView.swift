@@ -47,7 +47,7 @@ struct ContentView: View {
                 case .creditScores:
                     CreditScoreView()
                 case .reports:
-                    Text("Reports Coming Soon")
+                    ReportsView()
                 case .settings:
                     SettingsView()
                 case .none:
@@ -62,7 +62,7 @@ struct ContentView: View {
                             .foregroundStyle(.secondary)
                         Text(Formatters.formatCurrency(netWorth))
                             .font(.headline)
-                            .foregroundStyle(netWorth >= 0 ? .primary : .red)
+                            .foregroundStyle(netWorth >= 0 ? Color.primary : Color.red)
                     }
                     .padding(.horizontal, 12)
                     .padding(.vertical, 4)

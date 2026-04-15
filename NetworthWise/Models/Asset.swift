@@ -7,6 +7,7 @@ final class Asset {
     var name: String
     var type: String // Stocks, Mutual Funds, FDs, PPF, Emergency Fund, Salary, Other
     var icon: String
+    var acquisitionDate: Date = Date()
     
     // Core values
     var currentValue: Double
@@ -39,6 +40,18 @@ final class Asset {
         self.bankName = bankName
         self.notes = notes
         self.tags = tags
+    }
+    
+    func updateCurrentValue() {
+        if type == AssetCategory.fixedDeposits.rawValue, let interest = interestRate {
+            self.currentValue = Calculators.calculateFDValue(
+                principal: initialValue,
+                annualRate: interest,
+                startDate: acquisitionDate,
+                currentDate: Date()
+            )
+            self.lastUpdated = Date()
+        }
     }
 }
 

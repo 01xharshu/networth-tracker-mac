@@ -14,7 +14,9 @@ struct AddAssetSheet: View {
     @State private var interestRate: Double = 0
     @State private var bankName = ""
     @State private var maturityDate = Date().addingTimeInterval(365*24*60*60)
+    @State private var acquisitionDate = Date()
     @State private var notes = ""
+    @State private var tagsString = ""
     
     var body: some View {
         NavigationStack {
@@ -66,9 +68,12 @@ struct AddAssetSheet: View {
                             DatePicker("Maturity Date", selection: $maturityDate, displayedComponents: .date)
                         }
                     }
+                    
+                    DatePicker("Acquisition/Start Date", selection: $acquisitionDate, displayedComponents: .date)
                 }
                 
                 Section("Additional Information") {
+                    TextField("Tags (comma separated)", text: $tagsString)
                     TextField("Notes", text: $notes, axis: .vertical)
                         .lineLimit(3...5)
                 }
@@ -96,7 +101,7 @@ struct AddAssetSheet: View {
             type: selectedCategory.rawValue,
             icon: selectedCategory.icon,
             currentValue: currentValue,
-            initialValue: selectedCategory == .stocks ? (shares * avgBuyPrice) : currentValue,
+            initialValue: (selectedCategory == .stocks || selectedCategory == .mutualFunds) ? (shares * avgBuyPrice) : currentValue,
             shares: (selectedCategory == .stocks || selectedCategory == .mutualFunds) ? shares : nil,
             avgBuyPrice: (selectedCategory == .stocks || selectedCategory == .mutualFunds) ? avgBuyPrice : nil,
             ticker: selectedCategory == .stocks ? ticker : nil,
@@ -105,6 +110,8 @@ struct AddAssetSheet: View {
             bankName: bankName.isEmpty ? nil : bankName,
             notes: notes
         )
+        newAsset.acquisitionDate = acquisitionDate
+        newAsset.tags = tagsString.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }
         
         modelContext.insert(newAsset)
         dismiss()

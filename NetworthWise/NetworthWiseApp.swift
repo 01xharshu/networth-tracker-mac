@@ -25,6 +25,6 @@ struct NetworthWiseApp: App {
         }
         .modelContainer(sharedModelContainer)
         .windowStyle(.hiddenTitleBar)
-        .windowToolbarStyle(.unified(navigationSmartDefault: true))
+        .windowToolbarStyle(.unified)
     }
 }
